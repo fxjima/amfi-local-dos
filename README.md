@@ -11,6 +11,7 @@ Unprivileged local denial of service in the AppleMobileFileIntegrity kernel exte
 | Apple status | Reproduced, unchanged through 3 December 2026 |
 | Apple assessment | Local denial of service |
 | Author assessment | Local denial of service |
+| Still reproduces | macOS 27.2.1 (26B131), 3 December 2026 |
 | Credit | Mihai Marin |
 
 Apple reproduced the report and assessed it as a local denial of service. I agree with that assessment. The report was still marked Reproduced in December 2026, so the original submission and proof are published here as submitted.
@@ -28,7 +29,9 @@ Apple reproduced the report and assessed it as a local denial of service. I agre
 
 The proof panics the Mac that runs it. Run it only on a machine you own and can reboot.
 
-Environment in the original report: macOS 26.3 (25D5087f), Apple silicon.
+Original report environment: macOS 26.3 (25D5087f), Apple silicon.
+
+Retested on 3 December 2026 on macOS 27.2.1 (26B131), Apple silicon, with System Integrity Protection enabled. That was the current release on the test Mac (Software Update offered nothing newer). The same proof still panics the machine.
 
 ```sh
 clang -o amfi_flag_proof amfi_flag_proof.c -framework IOKit
